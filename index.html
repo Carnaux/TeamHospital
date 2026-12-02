@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>TeamHospital — Sinais Vitais do Paciente</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+
+<body>
+  <div id="splash-screen">
+    <div class="splash-card">
+      <h1>TEAM Hospital</h1>
+      <p class="subtitle">
+        Avalie os sinais vitais do paciente usando os três instrumentos médicos disponíveis na mesa ao lado do leito.
+      </p>
+
+      <div class="instruments-grid">
+        <div class="inst-pill term">
+          <span class="inst-name">Termômetro</span>
+          <span class="inst-target">Aplicar na Testa</span>
+        </div>
+        <div class="inst-pill press">
+          <span class="inst-name">Medidor de Pressão</span>
+          <span class="inst-target">Aplicar no Braço Esq.</span>
+        </div>
+        <div class="inst-pill card">
+          <span class="inst-name">Monitor Cardíaco</span>
+          <span class="inst-target">Colocar no Peito</span>
+        </div>
+      </div>
+
+      <div class="controls-hint">
+        <strong>VR:</strong> Use <strong>Grip</strong> ou <strong>Gatilho</strong> para pegar os itens na mesa e
+        aplicá-los no paciente.<br />
+        <strong>Desktop:</strong> Arraste para olhar • <kbd>WASD</kbd> para andar • <strong>Clique</strong> para pegar e
+        aplicar (<kbd>R</kbd> devolve, <kbd>N</kbd> próximo paciente).
+      </div>
+
+      <div class="splash-actions">
+        <button id="btn-start-desktop" class="primary-btn" type="button">Iniciar no Navegador</button>
+        <div id="vr-button-slot"></div>
+      </div>
+    </div>
+  </div>
+
+  <button id="btn-open-splash" class="floating-menu-btn hidden" type="button">Menu / VR</button>
+  <div id="crosshair" class="hidden" aria-hidden="true"></div>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+
+</html>
