@@ -126,13 +126,15 @@ function main(): void {
   document.body.appendChild(renderer.domElement);
 
   const camera = new THREE.PerspectiveCamera(68, window.innerWidth / window.innerHeight, 0.05, 30);
-  camera.position.set(0, 1.56, 0);
+  camera.position.set(0, 1.70, 0);
 
   // Player rig placed beside the hospital bed & instrument table
   const playerRig = new THREE.Group();
   playerRig.position.set(0.10, 0, 0.44);
   playerRig.add(camera);
   scene.add(playerRig);
+
+  let xrHeightCalibrateFrames = -1;
 
   const splashScreen = document.getElementById('splash-screen')!;
   const startDesktopBtn = document.getElementById('btn-start-desktop')!;
@@ -154,12 +156,16 @@ function main(): void {
   // Adjust camera height and splash overlay when entering/exiting VR
   renderer.xr.addEventListener('sessionstart', () => {
     camera.position.set(0, 0, 0);
+    playerRig.position.y = 0;
+    xrHeightCalibrateFrames = 0;
     splashScreen.classList.add('hidden');
     openSplashBtn.classList.add('hidden');
     crosshair.classList.add('hidden');
   });
   renderer.xr.addEventListener('sessionend', () => {
-    camera.position.set(0, 1.56, 0);
+    xrHeightCalibrateFrames = -1;
+    playerRig.position.y = 0;
+    camera.position.set(0, 1.70, 0);
     showSplash();
   });
 
@@ -285,6 +291,17 @@ function main(): void {
     monitor.update(dt, currentCase, readings, measuredTools.size);
 
     renderer.render(scene, camera);
+
+    // Calibrate VR eye height on initial frames so seated / stationary / local-space users stand at 1.72m
+    if (renderer.xr.isPresenting && xrHeightCalibrateFrames >= 0) {
+      xrHeightCalibrateFrames += 1;
+      if (xrHeightCalibrateFrames >= 4) {
+        const trackedEyeY = camera.position.y;
+        const targetEyeY = 1.72;
+        playerRig.position.y = THREE.MathUtils.clamp(targetEyeY - trackedEyeY, 0, 1.9);
+        xrHeightCalibrateFrames = -1;
+      }
+    }
   });
 }
 

@@ -468,6 +468,13 @@ export class XRInteractionManager {
             slot.snapTurnCooldown = 0.32;
           }
         }
+        if (Math.abs(yAxis) > 0.25) {
+          this.playerRig.position.y = THREE.MathUtils.clamp(
+            this.playerRig.position.y - yAxis * 0.9 * dt,
+            0,
+            1.9
+          );
+        }
       }
     }
   }
